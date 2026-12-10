@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B2B SMM Quiz</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, calm and exact
+   IDEA a study board of topic tiles that fill up as questions are mastered, then exam cards
+   PICTURE the topic board with mastery bars; during a test, the question card itself
+   COLOUR white ground, black ink, cobalt marks, green and red only for right and wrong
+   TYPE Space Grotesk 600 for titles and questions + Inter for text
+   LAYOUT laptop: topic board left, settings right; phone: topics, then settings and start */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0b0f,#e8ecf8);--mute:light-dark(#4a5068,#9aa3c0);--zone:light-dark(#eef2ff,#121933);--line:light-dark(#d2daf5,#28335e);--co:light-dark(#1240e0,#8aa2ff);--good:light-dark(#0f7a3d,#4fd18b);--bad:light-dark(#c4281c,#ff7a6e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.q,.big{font-family:"Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.02em}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+[hidden]{display:none!important}
+.strip{background:#1240e0;color:#fff;padding:18px max(5vw,16px)}
+.strip h1{margin:0;font-size:clamp(26px,4vw,36px);line-height:1.05;font-weight:600}
+.strip p{margin:6px 0 0;font-size:15px;color:#dfe6ff;max-width:70ch}
+.strip :focus-visible{outline-color:#fff}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{flex:none;width:clamp(30px,3.6vw,40px);height:auto;display:block}
+.lang{display:flex;flex:none;gap:4px}
+.lang button{min-height:40px;min-width:46px;padding:6px 10px;border:1px solid rgba(255,255,255,.6);border-radius:8px;background:transparent;color:#fff;font-size:14px;font-weight:600;letter-spacing:.04em}
+.lang button[aria-pressed=true]{background:#fff;border-color:#fff;color:#1240e0}
+.tools{display:flex;flex:none;align-items:center;gap:8px}
+.gh{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;border:1px solid rgba(255,255,255,.6);border-radius:8px;color:#fff;text-decoration:none;font-size:14px;font-weight:600}
+.gh:hover{background:rgba(255,255,255,.14)}
+.gh svg{flex:none;width:16px;height:16px;fill:currentColor}
+.ghn{display:inline-flex;align-items:center;gap:5px;padding-left:8px;border-left:1px solid rgba(255,255,255,.45);font-variant-numeric:tabular-nums}
+.ghn svg{width:14px;height:14px}
+.wrap{max-width:1240px;margin:0 auto;padding:20px max(5vw,16px) 56px}
+.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:24px;align-items:start}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+h2{font-size:22px;line-height:1.1;margin:0;font-weight:600}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.topic{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;text-align:left;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);opacity:.55}
+.topic[aria-pressed=true]{opacity:1;border-color:var(--co);background:var(--zone)}
+.tn{font-weight:600;line-height:1.25}
+.tc{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
+.tb,.prog,.rb{height:6px;background:var(--line);border-radius:3px;overflow:hidden;grid-column:1/-1}
+.tb i,.prog i,.rb i{display:block;height:100%;background:var(--co);transition:width .3s}
+.tm{grid-column:1/-1;font-size:13px;color:var(--mute)}
+.ck{width:20px;height:20px;border:2px solid var(--mute);border-radius:5px;display:grid;place-items:center;background:var(--bg)}
+.ck svg{width:14px;height:14px;fill:none;stroke:var(--bg);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.topic[aria-pressed=true] .ck{background:var(--co);border-color:var(--co)}
+.topic[aria-pressed=true] .ck svg{opacity:1}
+.panel{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg)}
+.lab{font-size:14px;font-weight:600;margin:16px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:15px}
+.chip[aria-pressed=true]{background:var(--co);border-color:var(--co);color:var(--bg)}
+.pool{margin:16px 0 10px;color:var(--mute);font-size:15px}
+.btn{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
+.btn.main{background:var(--co);border-color:var(--co);color:var(--bg);font-weight:600}
+.btn.main:disabled{opacity:.45}
+.wide{width:100%;min-height:52px;font-size:17px}
+.overall{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+.overall b{font-family:"Space Grotesk",sans-serif;font-size:28px;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;color:var(--mute);font-size:15px}
+.prog{margin-bottom:16px}
+.card{max-width:820px;background:var(--zone);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,32px)}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--mute);font-size:14px}
+.q{font-size:clamp(21px,2.6vw,28px);line-height:1.2;font-weight:600;margin:10px 0 18px;text-wrap:pretty}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:12px 14px;min-height:52px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;line-height:1.4}
+.opt:not(:disabled):hover{border-color:var(--co)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.opt:disabled{opacity:.6}
+.opt.right{opacity:1;border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--bg))}
+.opt.wrong{opacity:1;border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.fb{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.verdict{font-weight:600;margin:0 0 6px}
+.verdict.good{color:var(--good)}
+.verdict.bad{color:var(--bad)}
+.fb p{margin:0 0 10px}
+.hint{color:var(--mute);font-size:14px;margin-top:12px}
+.big{font-size:clamp(28px,4vw,44px);line-height:1.05;font-weight:600;margin:4px 0 18px}
+.rgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+.rt{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) auto;gap:12px;align-items:center;padding:6px 0;font-size:15px}
+.rn{font-variant-numeric:tabular-nums;white-space:nowrap}
+.col{flex-direction:column;align-items:stretch;margin-top:0}
+.out{display:none;width:100%;min-height:200px;margin-top:12px;font:14px/1.45 Inter,system-ui,sans-serif;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.wl{margin-top:36px}
+.wl h2{margin-bottom:12px}
+.wr{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.wr p{margin:6px 0}
+.wq{font-weight:600}
+.wa{color:var(--good)}
+.wp{color:var(--bad)}
+@media(max-width:860px){.grid,.rgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.tools{flex-direction:column-reverse;align-items:flex-end;gap:6px}.ght{display:none}.ghn{padding-left:0;border-left:0}.topics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.topic{padding:10px;grid-template-columns:auto minmax(0,1fr);column-gap:8px}.tc{display:none}.tn{font-size:15px;hyphens:auto;overflow-wrap:anywhere}.rt{grid-template-columns:minmax(0,1fr) auto}.rt .rb{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:reduce){.tb i,.prog i,.rb i{transition:none}}
+</style>
+</head>
+<body>
+<header class="strip">
+<div class="head"><div class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M6 3h20a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H13.5L7 28.5V23H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z" fill="#fff"/><g fill="#1240e0"><rect x="8.5" y="13" width="3.6" height="6" rx="1"/><rect x="14.2" y="9.5" width="3.6" height="9.5" rx="1"/><rect x="19.9" y="6.8" width="3.6" height="12.2" rx="1"/></g></svg><h1 data-i="title">B2B SMM Quiz</h1></div><div class="tools"><a class="gh" id="gh" href="https://github.com/kirillswed/b2b-smm-quiz" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="ght">GitHub</span><span class="ghn" id="ghn" hidden><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 .25a.75.75 0 0 1 .67.42l1.89 3.81 4.2.61a.75.75 0 0 1 .42 1.28l-3.05 2.97.72 4.19a.75.75 0 0 1-1.09.79L8 12.35l-3.77 1.98a.75.75 0 0 1-1.09-.79l.72-4.19L.82 6.37a.75.75 0 0 1 .42-1.28l4.2-.61L7.33.67A.75.75 0 0 1 8 .25z"/></svg><span id="ghc"></span></span></a><div class="lang" id="langs" role="group" aria-label="Language"><button type="button" data-lang="ru" lang="ru" title="Русский">RU</button><button type="button" data-lang="en" lang="en" title="English">EN</button></div></div></div>
+<p id="sum"></p>
+</header>
+<main class="wrap">
+<section id="setup">
+<div class="grid">
+<div>
+<div class="bar"><h2 data-i="topics">Topics</h2><div class="row" style="margin:0"><button type="button" class="btn" id="all" data-i="selAll">Select all</button><button type="button" class="btn" id="none" data-i="selNone">Clear all</button></div></div>
+<div class="topics" id="topics"></div>
+</div>
+<aside class="panel">
+<h2 data-i="settings">Settings</h2>
+<div class="lab" data-i="level">Difficulty</div><div class="chips" id="lvl"></div>
+<div class="lab" data-i="which">Which questions</div><div class="chips" id="mode"></div>
+<div class="lab" data-i="count">Questions per round</div><div class="chips" id="cnt"></div>
+<div class="pool" id="pool"></div>
+<button type="button" class="btn main wide" id="start" data-i="start">Start</button>
+<div class="overall" id="overall"></div>
+<div class="row"><button type="button" class="btn" id="reset" data-i="reset">Reset progress</button></div>
+</aside>
+</div>
+</section>
+<section id="quiz" hidden>
+<div class="qtop"><span id="qpos"></span><button type="button" class="btn" id="quit" data-i="quit">Finish</button></div>
+<div class="prog"><i id="qbar"></i></div>
+<article class="card">
+<div class="meta"><span id="qtopic"></span><span id="qlvl"></span></div>
+<h2 class="q" id="qtext"></h2>
+<div class="opts" id="opts"></div>
+<div class="row" id="idkrow"><button type="button" class="btn" id="idk" data-i="idk">I don't know</button></div>
+<div class="fb" id="fb" hidden>
+<p class="verdict" id="verdict"></p>
+<p id="why"></p>
+<button type="button" class="btn main" id="next">Next</button>
+</div>
+</article>
+<p class="hint" data-i="hint">Keys: 1–4 to answer, 0 for "I don't know", Enter for next.</p>
+</section>
+<section id="res" hidden>
+<p class="big" id="rscore"></p>
+<div class="rgrid">
+<div id="rtopics"></div>
+<div class="row col"><button type="button" class="btn main" id="again" data-i="again">Retry mistakes</button><button type="button" class="btn" id="back" data-i="back">Back to topics</button><button type="button" class="btn" id="copy" data-i="copy">Copy results</button></div>
+</div>
+<textarea class="out" id="out" readonly aria-label="Results to copy"></textarea>
+<div class="wl"><h2 data-i="review">Mistakes review</h2><div id="rwrong"></div></div>
+</section>
+</main>
+<script>
+{
+const DATA=/*DATA*/[];
+const plural=(n,one,few,many)=>n%10===1&&n%100!==11?one:n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?few:many;
+const I={
+ru:{
+title:"B2B SMM: тренажёр",lang:"Язык",star:n=>n==null?"Поставить звезду на GitHub":`Звёзд на GitHub: ${n}. Поставить звезду`,topics:"Темы",selAll:"Выбрать все",selNone:"Снять все",settings:"Настройки",level:"Сложность",which:"Какие вопросы",count:"Сколько за раз",start:"Начать",reset:"Сбросить прогресс",resetSure:"Точно? Нажми ещё раз",quit:"Завершить",idk:"Не знаю",hint:"Клавиши: 1–4 ответ, 0 «не знаю», Enter дальше.",again:"Повторить ошибки",back:"К выбору тем",copy:"Скопировать итоги",copied:"Скопировано",out:"Итоги для копирования",review:"Разбор ошибок",
+T:{metrics:"Базовые метрики SMM",cost:"Стоимость и share of voice",linkedin:"LinkedIn: аналитика",lnformats:"LinkedIn: форматы и рост",telegram:"Telegram: метрики канала",tgformats:"Telegram: форматы и комьюнити",x:"X: метрики и форматы",otherch:"Instagram, Facebook, Medium, Reddit",analytics:"Аналитика, отчёты, гипотезы",strategy:"SMM-стратегия и цели",b2b:"B2B-аудитория и воронка",content:"Контент-план и форматы",news:"Инфоповоды, PR, события",community:"Комьюнити и репутация",personal:"Личный бренд фаундеров",geo:"Международная аудитория и GEO",igaming:"iGaming и affiliate-рынок",compliance:"Правила платформ и комплаенс",tools:"Инструменты и AI"},
+LV:{1:"базовый",2:"рабочий",3:"senior"},any:"Любая",allN:"Все",
+modes:{smart:"Сначала новые и ошибки",all:"Все вперемешку",wrong:"Только ошибки"},
+sum:(n,k,store)=>`${n} ${plural(n,"вопрос","вопроса","вопросов")} по ${k} темам. Выбери темы, сложность и режим, затем нажми «Начать». ${store?"Прогресс хранится только в этом браузере, на твоём устройстве.":"Этот браузер не даёт сохранять данные (например, приватный режим), поэтому прогресс пропадёт после закрытия вкладки."}`,
+tile:(k,n,w)=>`Освоено ${k} из ${n}${w?", ошибок "+w:""}`,
+pool:n=>`Подходит вопросов: ${n}`,noWrong:"В выбранных темах ошибок нет",noMatch:"Нет вопросов с такими настройками",noTopic:"Выбери хотя бы одну тему",
+overall:(k,n)=>`<b>${k}</b> из ${n} освоено`,
+qpos:(i,n)=>`Вопрос ${i} из ${n}`,lvl:"Уровень",next:"Дальше",finish:"Итоги",
+ok:"Верно",shown:"Правильный ответ отмечен зелёным",bad:"Неверно. Правильный ответ отмечен зелёным",
+score:(ok,n,p)=>`${ok} из ${n} верно, ${p}%`,noAnswers:"Ни одного ответа",of:(a,b)=>`${a} из ${b}`,
+right:"Правильно:",yours:"Твой ответ:",mine:"Мой ответ:",dunno:"не знаю",clean:"Ошибок нет.",
+head:(ok,n)=>`Тренажёр B2B SMM: ${ok} из ${n} верно`,byTopic:"По темам:",mistakes:"Ошибки:"
+},
+en:{
+title:"B2B SMM Quiz",lang:"Language",star:n=>n==null?"Star it on GitHub":`GitHub stars: ${n}. Add yours`,topics:"Topics",selAll:"Select all",selNone:"Clear all",settings:"Settings",level:"Difficulty",which:"Which questions",count:"Questions per round",start:"Start",reset:"Reset progress",resetSure:"Sure? Click again",quit:"Finish",idk:"I don't know",hint:"Keys: 1–4 to answer, 0 for \"I don't know\", Enter for next.",again:"Retry mistakes",back:"Back to topics",copy:"Copy results",copied:"Copied",out:"Results to copy",review:"Mistakes review",
+T:{metrics:"Core SMM metrics",cost:"Cost metrics and share of voice",linkedin:"LinkedIn analytics",lnformats:"LinkedIn formats and growth",telegram:"Telegram channel metrics",tgformats:"Telegram formats and community",x:"X metrics and formats",otherch:"Instagram, Facebook, Medium, Reddit",analytics:"Analytics, reports, hypotheses",strategy:"SMM strategy and goals",b2b:"B2B audience and funnel",content:"Content planning and formats",news:"News hooks, PR, events",community:"Community and reputation",personal:"Founder personal branding",geo:"International audience and GEOs",igaming:"iGaming and affiliate market",compliance:"Platform rules and compliance",tools:"Tools and AI"},
+LV:{1:"basic",2:"intermediate",3:"senior"},any:"Any",allN:"All",
+modes:{smart:"New and missed first",all:"All, shuffled",wrong:"Mistakes only"},
+sum:(n,k,store)=>`${n} ${n===1?"question":"questions"} across ${k} topics. Pick topics, difficulty and mode, then press Start. ${store?"Your progress is saved only in this browser, on your device.":"This browser doesn't let the page save data (private mode, for example), so your progress will be lost when you close the tab."}`,
+tile:(k,n,w)=>`Mastered ${k} of ${n}${w?`, ${w} wrong`:""}`,
+pool:n=>`Matching questions: ${n}`,noWrong:"No mistakes in the selected topics",noMatch:"No questions match these settings",noTopic:"Select at least one topic",
+overall:(k,n)=>`<b>${k}</b> of ${n} mastered`,
+qpos:(i,n)=>`Question ${i} of ${n}`,lvl:"Level",next:"Next",finish:"Results",
+ok:"Correct",shown:"The correct answer is marked in green",bad:"Wrong. The correct answer is marked in green",
+score:(ok,n,p)=>`${ok} of ${n} correct, ${p}%`,noAnswers:"No answers",of:(a,b)=>`${a} of ${b}`,
+right:"Correct:",yours:"Your answer:",mine:"My answer:",dunno:"I don't know",clean:"No mistakes.",
+head:(ok,n)=>`B2B SMM Quiz: ${ok} of ${n} correct`,byTopic:"By topic:",mistakes:"Mistakes:"
+}
+};
+const ORDER=Object.keys(I.ru.T).filter(t=>DATA.some(d=>d.topic===t));
+const KEY="b2b-smm-quiz-v1";
+const LANG0=(navigator.language||"").toLowerCase().startsWith("ru")?"ru":"en";
+// Topics added after a visitor's last save start selected once.
+let S={lang:LANG0,sel:ORDER.slice(),lvl:0,mode:"smart",n:20,st:{},seen:ORDER.slice()};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&typeof s==="object"){S=Object.assign(S,s);S.sel=Array.isArray(S.sel)?S.sel.filter(t=>ORDER.includes(t)):ORDER.slice();S.st=S.st&&typeof S.st==="object"?S.st:{};const seen=Array.isArray(s.seen)?s.seen:ORDER;S.sel=S.sel.concat(ORDER.filter(t=>!seen.includes(t)&&!S.sel.includes(t)));S.seen=ORDER.slice()}}catch(e){}
+if(S.lang!=="ru"&&S.lang!=="en")S.lang=LANG0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const canStore=(()=>{try{const k=KEY+"-test";localStorage.setItem(k,"1");const ok=localStorage.getItem(k)==="1";localStorage.removeItem(k);return ok}catch(e){return false}})();
+const ui=()=>I[S.lang];
+const qf=(d,f)=>S.lang==="en"&&d[f+"_en"]?d[f+"_en"]:d[f];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const smooth=()=>matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
+const byT=t=>DATA.filter(d=>d.topic===t);
+const known=d=>!!S.st[d.id]&&S.st[d.id].last===1;
+const wrong=d=>!!S.st[d.id]&&S.st[d.id].last===0;
+const pool=()=>DATA.filter(d=>S.sel.includes(d.topic)&&(!S.lvl||d.level===S.lvl)&&(S.mode!=="wrong"||wrong(d)));
+const chips=(id,items,cur,fn)=>{$(id).innerHTML=items.map(([v,l])=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${String(v)===String(cur)}">${l}</button>`).join("");$(id).onclick=e=>{const b=e.target.closest("button");if(!b)return;fn(b.dataset.v);save();setup()}};
+const show=v=>{for(const s of ["setup","quiz","res"])$(s).hidden=s!==v;window.scrollTo(0,0)};
+let stars=null;
+const paint=()=>{
+const U=ui();
+document.documentElement.lang=S.lang;document.title=U.title;
+$("gh").title=U.star(stars);$("gh").setAttribute("aria-label",U.star(stars));
+if(stars!==null){$("ghc").textContent=stars.toLocaleString(S.lang);$("ghn").hidden=false}
+for(const el of document.querySelectorAll("[data-i]"))el.textContent=U[el.dataset.i];
+$("out").setAttribute("aria-label",U.out);$("langs").setAttribute("aria-label",U.lang);
+for(const b of $("langs").children)b.setAttribute("aria-pressed",String(b.dataset.lang===S.lang));
+$("sum").textContent=U.sum(DATA.length,ORDER.length,canStore);
+};
+const setup=()=>{
+const U=ui();
+$("topics").innerHTML=ORDER.map(t=>{const L=byT(t),k=L.filter(known).length,w=L.filter(wrong).length;return `<button type="button" class="topic" data-t="${t}" aria-pressed="${S.sel.includes(t)}"><span class="ck" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5"/></svg></span><span class="tn">${esc(U.T[t])}</span><span class="tc">${L.length}</span><span class="tb"><i style="width:${Math.round(k/L.length*100)}%"></i></span><span class="tm">${U.tile(k,L.length,w)}</span></button>`}).join("");
+chips("lvl",[[0,U.any],...[1,2,3].map(v=>[v,`${v} ${U.LV[v]}`])],S.lvl,v=>{S.lvl=+v});
+chips("mode",["smart","all","wrong"].map(v=>[v,U.modes[v]]),S.mode,v=>{S.mode=v});
+chips("cnt",[[10,"10"],[20,"20"],[50,"50"],[0,U.allN]],S.n,v=>{S.n=+v});
+const P=pool();
+$("pool").textContent=P.length?U.pool(P.length):(S.sel.length?(S.mode==="wrong"?U.noWrong:U.noMatch):U.noTopic);
+$("start").disabled=!P.length;
+$("overall").innerHTML=U.overall(DATA.filter(known).length,DATA.length);
+};
+$("topics").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.dataset.t;S.sel=S.sel.includes(t)?S.sel.filter(x=>x!==t):[...S.sel,t];save();setup()});
+$("all").addEventListener("click",()=>{S.sel=ORDER.slice();save();setup()});
+$("none").addEventListener("click",()=>{S.sel=[];save();setup()});
+let Q=null,answered=false;
+const build=()=>{let P=pool();if(S.mode==="smart"){P=[...shuf(P.filter(d=>!known(d))),...shuf(P.filter(known))]}else P=shuf(P);return S.n?P.slice(0,S.n):P};
+const mark=()=>{
+const U=ui(),r=Q.res[Q.res.length-1],d=r.d;
+for(const b of $("opts").children){const v=+b.dataset.o;b.disabled=true;if(v===d.a)b.classList.add("right");else if(v===r.pick)b.classList.add("wrong")}
+const v=$("verdict");v.textContent=r.ok?U.ok:(r.pick<0?U.shown:U.bad);v.className="verdict "+(r.ok?"good":"bad");
+$("why").textContent=qf(d,"why");
+$("next").textContent=Q.i+1<Q.qs.length?U.next:U.finish;
+};
+const drawQ=()=>{
+const U=ui(),it=Q.qs[Q.i],d=it.d,O=qf(d,"opts");
+$("qpos").textContent=U.qpos(Q.i+1,Q.qs.length);
+$("qtopic").textContent=U.T[d.topic];
+$("qlvl").textContent=`${U.lvl} ${d.level}, ${U.LV[d.level]}`;
+$("qtext").textContent=qf(d,"q");
+$("opts").innerHTML=it.ord.map((o,k)=>`<button type="button" class="opt" data-o="${o}"><span class="k">${k+1}</span><span>${esc(O[o])}</span></button>`).join("");
+$("fb").hidden=!answered;$("idkrow").hidden=answered;
+if(answered)mark();
+};
+const ask=()=>{answered=false;$("qbar").style.width=(Q.i/Q.qs.length*100)+"%";drawQ()};
+const run=list=>{Q={qs:list.map(d=>({d,ord:shuf([0,1,2,3])})),i:0,res:[]};show("quiz");ask()};
+const answer=o=>{
+if(answered||!Q)return;answered=true;
+const d=Q.qs[Q.i].d,ok=o===d.a;
+const s=S.st[d.id]||(S.st[d.id]={r:0,w:0,last:0});
+if(ok)s.r++;else s.w++;s.last=ok?1:0;save();
+Q.res.push({d,ok,pick:o});
+mark();
+$("fb").hidden=false;$("idkrow").hidden=true;
+$("qbar").style.width=((Q.i+1)/Q.qs.length*100)+"%";
+$("next").focus({preventScroll:true});
+$("fb").scrollIntoView({block:"nearest",behavior:smooth()});
+};
+const byTopic=R=>{const by={};for(const r of R){const t=r.d.topic;(by[t]=by[t]||{n:0,ok:0}).n++;if(r.ok)by[t].ok++}return by};
+const drawRes=()=>{
+const U=ui(),R=Q.res,ok=R.filter(r=>r.ok).length,by=byTopic(R),W=R.filter(r=>!r.ok);
+$("rscore").textContent=R.length?U.score(ok,R.length,Math.round(ok/R.length*100)):U.noAnswers;
+$("rtopics").innerHTML=Object.keys(by).map(t=>{const b=by[t];return `<div class="rt"><span>${esc(U.T[t])}</span><span class="rb"><i style="width:${Math.round(b.ok/b.n*100)}%"></i></span><span class="rn">${U.of(b.ok,b.n)}</span></div>`}).join("");
+$("again").hidden=!W.length;
+$("rwrong").innerHTML=W.length?W.map(r=>{const d=r.d,O=qf(d,"opts");return `<div class="wr"><div class="meta"><span>${esc(U.T[d.topic])}</span><span>${U.lvl} ${d.level}</span></div><p class="wq">${esc(qf(d,"q"))}</p><p class="wa">${U.right} ${esc(O[d.a])}</p><p class="wp">${U.yours} ${r.pick>=0?esc(O[r.pick]):U.dunno}</p><p>${esc(qf(d,"why"))}</p></div>`}).join(""):`<p>${U.clean}</p>`;
+$("out").style.display="none";
+};
+const results=()=>{show("res");drawRes()};
+const next=()=>{if(!answered)return;Q.i++;if(Q.i<Q.qs.length)ask();else results()};
+$("opts").addEventListener("click",e=>{const b=e.target.closest("button");if(b)answer(+b.dataset.o)});
+$("idk").addEventListener("click",()=>answer(-1));
+$("next").addEventListener("click",next);
+$("start").addEventListener("click",()=>{const L=build();if(L.length)run(L)});
+$("quit").addEventListener("click",()=>{if(Q&&Q.res.length)results();else{show("setup");setup()}});
+$("again").addEventListener("click",()=>run(shuf(Q.res.filter(r=>!r.ok).map(r=>r.d))));
+$("back").addEventListener("click",()=>{show("setup");setup()});
+const summary=()=>{const U=ui(),R=Q.res,ok=R.filter(r=>r.ok).length,by=byTopic(R),W=R.filter(r=>!r.ok);const L=[U.head(ok,R.length),"",U.byTopic];for(const t of Object.keys(by))L.push(`${U.T[t]}: ${U.of(by[t].ok,by[t].n)}`);if(W.length){L.push("",U.mistakes);W.forEach((r,i)=>{const d=r.d,O=qf(d,"opts");L.push(`${i+1}. [${U.T[d.topic]}] ${qf(d,"q")}`,`   ${U.right} ${O[d.a]}`,`   ${U.mine} ${r.pick>=0?O[r.pick]:U.dunno}`)})}return L.join("\n")};
+let copyT=0;
+$("copy").addEventListener("click",async()=>{const s=summary(),o=$("out");o.value=s;try{await navigator.clipboard.writeText(s);o.style.display="none";$("copy").textContent=ui().copied;clearTimeout(copyT);copyT=setTimeout(()=>{$("copy").textContent=ui().copy},2000)}catch(err){o.style.display="block";o.focus();o.select()}});
+let armed=false,armT=0;
+const disarm=()=>{armed=false;clearTimeout(armT);$("reset").textContent=ui().reset};
+$("reset").addEventListener("click",()=>{if(!armed){armed=true;$("reset").textContent=ui().resetSure;armT=setTimeout(disarm,4000);return}disarm();S.st={};save();setup()});
+const setLang=l=>{if(l===S.lang||(l!=="ru"&&l!=="en"))return;S.lang=l;save();disarm();clearTimeout(copyT);paint();if(!$("setup").hidden)setup();else if(!$("quiz").hidden)drawQ();else drawRes()};
+$("langs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setLang(b.dataset.lang)});
+document.addEventListener("keydown",e=>{if($("quiz").hidden||e.ctrlKey||e.metaKey||e.altKey)return;if(!answered){if(/^[1-4]$/.test(e.key)){const b=$("opts").children[+e.key-1];if(b)b.click()}else if(e.key==="0")answer(-1)}else if(e.key==="Enter"){e.preventDefault();next()}});
+paint();
+setup();
+// Star count from the public GitHub API; without it the link still works, just with no number.
+fetch("https://api.github.com/repos/kirillswed/b2b-smm-quiz").then(r=>r.ok?r.json():null).then(j=>{if(j&&Number.isInteger(j.stargazers_count)){stars=j.stargazers_count;paint()}}).catch(()=>{});
+}
+</script>
+</body>
+</html>
