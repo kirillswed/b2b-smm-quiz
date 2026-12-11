@@ -14,7 +14,7 @@ TEMPLATE = ROOT / "src" / "template.html"
 QUESTIONS = ROOT / "src" / "questions"
 OUT = ROOT / "index.html"
 PLACEHOLDER = "/*DATA*/[]"
-TOPICS = {"metrics", "ranking", "keywords", "methods", "formats"}
+TOPICS = {"metrics", "ranking", "keywords", "methods", "formats", "igaming"}
 FIELDS = ("id", "topic", "level", "q", "opts", "a", "why", "en", "q_en", "opts_en", "why_en")
 
 
