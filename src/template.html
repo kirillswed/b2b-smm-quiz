@@ -163,7 +163,7 @@ const plural=(n,one,few,many)=>n%10===1&&n%100!==11?one:n%10>=2&&n%10<=4&&(n%100
 const I={
 ru:{
 title:"B2B SMM: тренажёр",lang:"Язык",star:n=>n==null?"Поставить звезду на GitHub":`Звёзд на GitHub: ${n}. Поставить звезду`,topics:"Темы",selAll:"Выбрать все",selNone:"Снять все",settings:"Настройки",level:"Сложность",which:"Какие вопросы",count:"Сколько за раз",start:"Начать",reset:"Сбросить прогресс",resetSure:"Точно? Нажми ещё раз",quit:"Завершить",idk:"Не знаю",hint:"Клавиши: 1–4 ответ, 0 «не знаю», Enter дальше.",again:"Повторить ошибки",back:"К выбору тем",copy:"Скопировать итоги",copied:"Скопировано",out:"Итоги для копирования",review:"Разбор ошибок",
-T:{metrics:"Базовые метрики SMM",cost:"Стоимость и share of voice",linkedin:"LinkedIn: аналитика",lnformats:"LinkedIn: форматы и рост",telegram:"Telegram: метрики канала",tgformats:"Telegram: форматы и комьюнити",x:"X: метрики и форматы",otherch:"Instagram, Facebook, Medium, Reddit",analytics:"Аналитика, отчёты, гипотезы",strategy:"SMM-стратегия и цели",b2b:"B2B-аудитория и воронка",content:"Контент-план и форматы",news:"Инфоповоды, PR, события",community:"Комьюнити и репутация",personal:"Личный бренд фаундеров",geo:"Международная аудитория и GEO",igaming:"iGaming и affiliate-рынок",compliance:"Правила платформ и комплаенс",tools:"Инструменты и AI"},
+T:{metrics:"Метрики",ranking:"Ранжирование",keywords:"Ключевые слова",methods:"Особые методики",formats:"Форматы текстов"},
 LV:{1:"базовый",2:"рабочий",3:"senior"},any:"Любая",allN:"Все",
 modes:{smart:"Сначала новые и ошибки",all:"Все вперемешку",wrong:"Только ошибки"},
 sum:(n,k,store)=>`${n} ${plural(n,"вопрос","вопроса","вопросов")} по ${k} темам. Выбери темы, сложность и режим, затем нажми «Начать». ${store?"Прогресс хранится только в этом браузере, на твоём устройстве.":"Этот браузер не даёт сохранять данные (например, приватный режим), поэтому прогресс пропадёт после закрытия вкладки."}`,
@@ -178,7 +178,7 @@ head:(ok,n)=>`Тренажёр B2B SMM: ${ok} из ${n} верно`,byTopic:"П�
 },
 en:{
 title:"B2B SMM Quiz",lang:"Language",star:n=>n==null?"Star it on GitHub":`GitHub stars: ${n}. Add yours`,topics:"Topics",selAll:"Select all",selNone:"Clear all",settings:"Settings",level:"Difficulty",which:"Which questions",count:"Questions per round",start:"Start",reset:"Reset progress",resetSure:"Sure? Click again",quit:"Finish",idk:"I don't know",hint:"Keys: 1–4 to answer, 0 for \"I don't know\", Enter for next.",again:"Retry mistakes",back:"Back to topics",copy:"Copy results",copied:"Copied",out:"Results to copy",review:"Mistakes review",
-T:{metrics:"Core SMM metrics",cost:"Cost metrics and share of voice",linkedin:"LinkedIn analytics",lnformats:"LinkedIn formats and growth",telegram:"Telegram channel metrics",tgformats:"Telegram formats and community",x:"X metrics and formats",otherch:"Instagram, Facebook, Medium, Reddit",analytics:"Analytics, reports, hypotheses",strategy:"SMM strategy and goals",b2b:"B2B audience and funnel",content:"Content planning and formats",news:"News hooks, PR, events",community:"Community and reputation",personal:"Founder personal branding",geo:"International audience and GEOs",igaming:"iGaming and affiliate market",compliance:"Platform rules and compliance",tools:"Tools and AI"},
+T:{metrics:"Metrics",ranking:"Ranking",keywords:"Keywords and search",methods:"Special techniques",formats:"Text formats"},
 LV:{1:"basic",2:"intermediate",3:"senior"},any:"Any",allN:"All",
 modes:{smart:"New and missed first",all:"All, shuffled",wrong:"Mistakes only"},
 sum:(n,k,store)=>`${n} ${n===1?"question":"questions"} across ${k} topics. Pick topics, difficulty and mode, then press Start. ${store?"Your progress is saved only in this browser, on your device.":"This browser doesn't let the page save data (private mode, for example), so your progress will be lost when you close the tab."}`,
@@ -193,7 +193,7 @@ head:(ok,n)=>`B2B SMM Quiz: ${ok} of ${n} correct`,byTopic:"By topic:",mistakes:
 }
 };
 const ORDER=Object.keys(I.ru.T).filter(t=>DATA.some(d=>d.topic===t));
-const KEY="b2b-smm-quiz-v1";
+const KEY="b2b-smm-quiz-v2";
 const LANG0=(navigator.language||"").toLowerCase().startsWith("ru")?"ru":"en";
 // Topics added after a visitor's last save start selected once.
 let S={lang:LANG0,sel:ORDER.slice(),lvl:0,mode:"smart",n:20,st:{},seen:ORDER.slice()};
